@@ -49,6 +49,11 @@ public class ConfigKeys implements SettingsHolder {
         });
 
         conf.setComment("reseau.base-de-donnees", "Base partagée par tous les serveurs (tables crazyvouchers_codes et crazyvouchers_code_limits, créées au démarrage).");
+
+        conf.setComment("settings.sounds", new String[]{
+                "Sons joués au joueur seul : sound (entity.villager.no ou ENTITY_VILLAGER_NO, vide ou none : aucun son), volume, pitch.",
+                "Le son d'un bon ou d'un code utilisé se règle dans son fichier (options.sound)."
+        });
     }
 
     @Comment({
@@ -152,4 +157,31 @@ public class ConfigKeys implements SettingsHolder {
             "Une base qui ne répond pas fait refuser le code, jamais l'accorder une deuxième fois."
     })
     public static final Property<Integer> network_timeout = newProperty("reseau.base-de-donnees.delai-ms", 3000);
+
+    @Comment("Bon ou code refusé : pas le droit, pas dans ce monde, limite atteinte, délai, main gauche, mode créatif, code inconnu ou déjà pris.")
+    public static final Property<String> sound_refused = newProperty("settings.sounds.refused.sound", "entity.villager.no");
+
+    @Comment("Volume du son d'un bon refusé.")
+    public static final Property<Double> sound_refused_volume = newProperty("settings.sounds.refused.volume", 0.6);
+
+    @Comment("Hauteur du son d'un bon refusé.")
+    public static final Property<Double> sound_refused_pitch = newProperty("settings.sounds.refused.pitch", 1.0);
+
+    @Comment("Page suivante ou précédente du menu des bons (/crazyvouchers admin).")
+    public static final Property<String> sound_menu_page = newProperty("settings.sounds.menu-page.sound", "item.book.page_turn");
+
+    @Comment("Volume du son de changement de page.")
+    public static final Property<Double> sound_menu_page_volume = newProperty("settings.sounds.menu-page.volume", 0.8);
+
+    @Comment("Hauteur du son de changement de page.")
+    public static final Property<Double> sound_menu_page_pitch = newProperty("settings.sounds.menu-page.pitch", 1.0);
+
+    @Comment("Bon pris dans le menu des bons.")
+    public static final Property<String> sound_menu_give = newProperty("settings.sounds.menu-give.sound", "entity.experience_orb.pickup");
+
+    @Comment("Volume du son d'un bon pris dans le menu.")
+    public static final Property<Double> sound_menu_give_volume = newProperty("settings.sounds.menu-give.volume", 0.35);
+
+    @Comment("Hauteur du son d'un bon pris dans le menu.")
+    public static final Property<Double> sound_menu_give_pitch = newProperty("settings.sounds.menu-give.pitch", 1.2);
 }

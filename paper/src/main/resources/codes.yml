@@ -115,18 +115,18 @@ voucher-codes: # Where you make your vouchers.
         toggle: false
         # The max number of uses for the voucher.
         amount: 10
-      # The sound settings.
+      # Son du code utilisé, pour le joueur seul : récompense
       sound:
         # If the sounds should be enabled.
         toggle: true
         # The volume pitch
-        volume: 1.0
+        volume: 0.5
         # The sound pitch
         pitch: 1.0
         # The sound or sounds to use.
         # https://minecraft.wiki/w/Sounds.json
         sounds:
-          - 'block.cherry_wood_button.click_on'
+          - 'entity.player.levelup'
       # The firework settings.
       firework:
         # If the fireworks should be enabled.

@@ -42,15 +42,15 @@ voucher:
   options:
     # The message sent when they right-click it.
     message: '<gray>Congratulations, you have just ranked up to <gold>{arg}<gray>.'
-    # The sound settings.
+    # Son du bon utilisé, pour le joueur seul : récompense
     sound:
       # If the sounds should be enabled.
       toggle: true
       # The volume pitch
-      volume: 1.0
+      volume: 0.5
       # The sound pitch
       pitch: 1.0
       # The sound or sounds to use.
       # https://minecraft.wiki/w/Sounds.json
       sounds:
-      - 'block.amethyst_block.step'
+      - 'entity.player.levelup'

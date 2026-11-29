@@ -153,18 +153,18 @@ voucher:
       # The messages to send to confirm.
       message:
         - "{prefix}<gray>Right click again to confirm that you want to use this voucher."
-    # The sound settings.
+    # Son du bon utilisé, pour le joueur seul : récompense
     sound:
       # If the sounds should be enabled.
       toggle: true
       # The volume pitch
-      volume: 1.0
+      volume: 0.5
       # The sound pitch
       pitch: 1.0
       # The sound or sounds to use.
       # https://minecraft.wiki/w/Sounds.json
       sounds:
-      - 'block.cherry_wood_button.click_on'
+      - 'entity.player.levelup'
     # The firework settings.
     firework:
       # If the fireworks should be enabled.

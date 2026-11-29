@@ -1,5 +1,7 @@
 package com.badbones69.crazyvouchers;
 
+import ch.jalu.configme.SettingsManager;
+import ch.jalu.configme.properties.Property;
 import com.badbones69.crazyvouchers.api.enums.FileKeys;
 import com.badbones69.crazyvouchers.api.enums.misc.PersistentKeys;
 import com.badbones69.crazyvouchers.api.objects.VoucherCommand;
@@ -46,6 +48,38 @@ public class Methods {
         }
 
         return commands.get(index);
+    }
+
+    /** Le son d'un bon ou d'un code refusé, au joueur seul. */
+    public static void refused(@NotNull final Player player) {
+        playSound(player, ConfigKeys.sound_refused, ConfigKeys.sound_refused_volume, ConfigKeys.sound_refused_pitch);
+    }
+
+    /** Un son de config.yml (settings.sounds), au joueur seul ; vide ou none : rien. */
+    public static void playSound(@NotNull final Player player, @NotNull final Property<String> sound, @NotNull final Property<Double> volume, @NotNull final Property<Double> pitch) {
+        final SettingsManager config = ConfigManager.getConfig();
+
+        final String name = config.getProperty(sound).trim();
+
+        if (name.isEmpty() || name.equalsIgnoreCase("none")) return;
+
+        final float level = config.getProperty(volume).floatValue();
+        final float tone = config.getProperty(pitch).floatValue();
+
+        // ENTITY_VILLAGER_NO, sinon un nom du jeu (entity.villager.no)
+        if (!name.contains(".") && !name.contains(":")) {
+            try {
+                if (Sound.class.getField(name.toUpperCase(Locale.ROOT)).get(null) instanceof Sound found) {
+                    player.playSound(player.getLocation(), found, SoundCategory.PLAYERS, level, tone);
+
+                    return;
+                }
+            } catch (final ReflectiveOperationException ignored) {
+                // pas un nom de l'enum : lu comme un nom du jeu
+            }
+        }
+
+        player.playSound(player.getLocation(), name.toLowerCase(Locale.ROOT), SoundCategory.PLAYERS, level, tone);
     }
 
     public static void removeItem(@NotNull final ItemStack item, @NotNull final Player player) {

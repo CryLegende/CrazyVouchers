@@ -315,6 +315,7 @@ public class Voucher {
     public void execute(@NotNull final Player player, @NotNull final ItemStack item, @NotNull final EquipmentSlot slot) {
         if (player.getGameMode() == GameMode.CREATIVE && this.config.getProperty(ConfigKeys.must_be_in_survival)) {
             Messages.survival_mode.sendMessage(player);
+            Methods.refused(player);
 
             return;
         }
@@ -347,6 +348,7 @@ public class Voucher {
 
                 if (vouchers.contains(id)) {
                     Messages.dupe_protection.sendMessage(player);
+                    Methods.refused(player);
 
                     this.server.getOnlinePlayers().forEach(staff -> {
                         if (PermissionKeys.crazyvouchers_notify.hasPermission(staff)) {
@@ -388,7 +390,11 @@ public class Voucher {
             }
         }
 
-        if (!hasPassedChecks(player, argument, placeholders)) return;
+        if (!hasPassedChecks(player, argument, placeholders)) {
+            Methods.refused(player);
+
+            return;
+        }
 
         final FileConfiguration user = FileKeys.users.getConfiguration();
 
@@ -401,12 +407,14 @@ public class Voucher {
 
             if (amount >= getLimiterLimit()) {
                 Messages.hit_voucher_limit.sendMessage(player);
+                Methods.refused(player);
 
                 return;
             }
 
             if (hasCooldown() && isCooldown(player)){
                 Messages.cooldown_active.sendMessage(player, "{time}", String.valueOf(getCooldown()));
+                Methods.refused(player);
 
                 return;
             } else {
@@ -427,7 +435,11 @@ public class Voucher {
                 }
             });
 
-            if (shouldCancel.get()) return;
+            if (shouldCancel.get()) {
+                Methods.refused(player);
+
+                return;
+            }
         }
 
         if (!this.isEdible && this.twoFactorAuthToggle) {

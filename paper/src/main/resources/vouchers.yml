@@ -134,18 +134,18 @@ vouchers: # Where you make your vouchers.
         amount: 10
       # If the player has to confirm claiming the voucher.
       two-step-authentication: false
-      # The sound settings.
+      # Son du bon utilisé, pour le joueur seul : récompense
       sound:
         # If the sounds should be enabled.
         toggle: true
         # The volume pitch
-        volume: 1.0
+        volume: 0.5
         # The sound pitch
         pitch: 1.0
         # The sound or sounds to use.
         # https://minecraft.wiki/w/Sounds.json
         sounds:
-          - 'block.cherry_wood_button.click_on'
+          - 'entity.player.levelup'
       # The firework settings.
       firework:
         # If the fireworks should be enabled.
@@ -178,18 +178,18 @@ vouchers: # Where you make your vouchers.
     options:
       # The message sent when they right-click it.
       message: '<gray>Congratulations, you have just ranked up to <gold>{arg}<gray>.'
-      # The sound settings.
+      # Son du bon utilisé, pour le joueur seul : grande récompense, le grade obtenu
       sound:
         # If the sounds should be enabled.
         toggle: true
         # The volume pitch
-        volume: 1.0
+        volume: 0.5
         # The sound pitch
         pitch: 1.0
         # The sound or sounds to use.
         # https://minecraft.wiki/w/Sounds.json
         sounds:
-          - 'BLOCK_AMETHYST_CLUSTER_STEP'
+          - 'ui.toast.challenge_complete'
   # The name of the voucher.
   PlayerHead:
     # The material.

@@ -64,3 +64,27 @@ settings:
     toggle: true
     # Whether an alert should be sent when trying to use vouchers in recipes.
     alert: false
+  # Sons joués au joueur seul : sound (entity.villager.no ou ENTITY_VILLAGER_NO, vide ou none : aucun son), volume, pitch.
+  # Le son d'un bon ou d'un code utilisé se règle dans son fichier (options.sound).
+  sounds:
+    refused:
+      # Bon ou code refusé : pas le droit, pas dans ce monde, limite atteinte, délai, main gauche, mode créatif, code inconnu ou déjà pris.
+      sound: entity.villager.no
+      # Volume du son d'un bon refusé.
+      volume: 0.6
+      # Hauteur du son d'un bon refusé.
+      pitch: 1.0
+    menu-page:
+      # Page suivante ou précédente du menu des bons (/crazyvouchers admin).
+      sound: item.book.page_turn
+      # Volume du son de changement de page.
+      volume: 0.8
+      # Hauteur du son de changement de page.
+      pitch: 1.0
+    menu-give:
+      # Bon pris dans le menu des bons.
+      sound: entity.experience_orb.pickup
+      # Volume du son d'un bon pris dans le menu.
+      volume: 0.35
+      # Hauteur du son d'un bon pris dans le menu.
+      pitch: 1.2

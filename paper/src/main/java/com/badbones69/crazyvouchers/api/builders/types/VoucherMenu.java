@@ -5,11 +5,10 @@ import com.badbones69.crazyvouchers.api.InventoryManager;
 import com.badbones69.crazyvouchers.api.builders.InventoryBuilder;
 import com.badbones69.crazyvouchers.api.enums.misc.PersistentKeys;
 import com.badbones69.crazyvouchers.api.objects.Voucher;
+import com.badbones69.crazyvouchers.config.types.ConfigKeys;
 import com.ryderbelserion.fusion.paper.builders.items.ItemBuilder;
 import io.papermc.paper.persistence.PersistentDataContainerView;
 import org.bukkit.Material;
-import org.bukkit.Sound;
-import org.bukkit.SoundCategory;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.Inventory;
@@ -68,7 +67,7 @@ public class VoucherMenu extends InventoryBuilder {
         final PersistentDataContainerView container = item.getPersistentDataContainer();
 
         if (container.has(PersistentKeys.back_button.getNamespacedKey())) {
-            player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_XYLOPHONE, SoundCategory.PLAYERS, 1F, 1F);
+            Methods.playSound(player, ConfigKeys.sound_menu_page, ConfigKeys.sound_menu_page_volume, ConfigKeys.sound_menu_page_pitch);
 
             this.inventoryManager.backPage(player, container.getOrDefault(PersistentKeys.back_button.getNamespacedKey(), PersistentDataType.INTEGER, 1));
 
@@ -76,7 +75,7 @@ public class VoucherMenu extends InventoryBuilder {
         }
 
         if (container.has(PersistentKeys.next_button.getNamespacedKey())) {
-            player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_XYLOPHONE, SoundCategory.PLAYERS, 1F, 1F);
+            Methods.playSound(player, ConfigKeys.sound_menu_page, ConfigKeys.sound_menu_page_volume, ConfigKeys.sound_menu_page_pitch);
 
             this.inventoryManager.nextPage(player, container.getOrDefault(PersistentKeys.next_button.getNamespacedKey(), PersistentDataType.INTEGER, 1));
 
@@ -87,7 +86,7 @@ public class VoucherMenu extends InventoryBuilder {
             final Voucher voucher = this.plugin.getCrazyManager().getVoucherFromItem(item);
 
             if (voucher != null) {
-                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, SoundCategory.PLAYERS, 1F, 1F);
+                Methods.playSound(player, ConfigKeys.sound_menu_give, ConfigKeys.sound_menu_give_volume, ConfigKeys.sound_menu_give_pitch);
 
                 Methods.addItem(player, voucher.buildItem(player));
             }

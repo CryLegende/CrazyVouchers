@@ -2,6 +2,7 @@ package com.badbones69.crazyvouchers.listeners;
 
 import ch.jalu.configme.SettingsManager;
 import com.badbones69.crazyvouchers.CrazyVouchers;
+import com.badbones69.crazyvouchers.Methods;
 import com.badbones69.crazyvouchers.api.CrazyManager;
 import com.badbones69.crazyvouchers.api.enums.config.Messages;
 import com.badbones69.crazyvouchers.api.objects.Voucher;
@@ -55,6 +56,7 @@ public class VoucherClickListener implements Listener {
 
         if (slot == EquipmentSlot.OFF_HAND && !this.config.getProperty(ConfigKeys.allow_off_hand_usage)) {
             Messages.no_permission_to_use_voucher_offhand.sendMessage(player);
+            Methods.refused(player);
 
             return;
         }
@@ -118,6 +120,7 @@ public class VoucherClickListener implements Listener {
 
         if (slot == EquipmentSlot.OFF_HAND && !this.config.getProperty(ConfigKeys.allow_off_hand_usage)) {
             Messages.no_permission_to_use_voucher_offhand.sendMessage(player);
+            Methods.refused(player);
 
             return;
         }
@@ -128,6 +131,7 @@ public class VoucherClickListener implements Listener {
 
         if (amount > 1) {
             Messages.unstack_item.sendMessage(player);
+            Methods.refused(player);
 
             return;
         }

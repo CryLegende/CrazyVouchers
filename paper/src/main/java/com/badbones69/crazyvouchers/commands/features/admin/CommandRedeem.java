@@ -51,6 +51,7 @@ public class CommandRedeem extends BaseCommand {
 
         if (!this.crazyManager.isVoucherCode(name)) {
             Messages.code_unavailable.sendMessage(player, placeholders);
+            Methods.refused(player);
 
             return;
         }
@@ -71,6 +72,7 @@ public class CommandRedeem extends BaseCommand {
                 for (final String permission : code.getWhitelistPermissions()) {
                     if (!player.hasPermission(permission)) {
                         Messages.no_permission_to_use_voucher.sendMessage(player, placeholders);
+                        Methods.refused(player);
 
                         Methods.dispatch(player, commands, placeholders, true);
 
@@ -82,6 +84,7 @@ public class CommandRedeem extends BaseCommand {
             if (code.useWhitelistWorlds()) {
                 if (code.getWhitelistWorlds().contains(player.getWorld().getName().toLowerCase())) {
                     player.sendMessage(this.fusion.asComponent(player, code.getWhitelistWorldMessage(), placeholders));
+                    Methods.refused(player);
 
                     Methods.dispatch(player, code.getWhitelistWorldCommands(), placeholders, true);
 
@@ -95,6 +98,7 @@ public class CommandRedeem extends BaseCommand {
                 for (final String permission : code.getBlacklistPermissions()) {
                     if (player.hasPermission(permission.toLowerCase())) {
                         player.sendMessage(this.fusion.asComponent(player, code.getBlacklistMessage(), placeholders));
+                        Methods.refused(player);
 
                         Methods.dispatch(player, commands, placeholders, true);
 
@@ -123,6 +127,7 @@ public class CommandRedeem extends BaseCommand {
             if (data.contains("Players." + uuid + ".Codes." + cleanName)) {
                 if (data.getString("Players." + uuid + ".Codes." + cleanName, "").equalsIgnoreCase("used")) {
                     Messages.code_used.sendMessage(player, placeholders);
+                    Methods.refused(player);
 
                     return;
                 }
@@ -134,6 +139,7 @@ public class CommandRedeem extends BaseCommand {
             if (data.contains("Voucher-Limit." + cleanName)) {
                 if (data.getInt("Voucher-Limit." + cleanName) < 1) {
                     Messages.code_unavailable.sendMessage(player, placeholders);
+                    Methods.refused(player);
 
                     return;
                 }
@@ -170,13 +176,20 @@ public class CommandRedeem extends BaseCommand {
                 this.fusion.log(Level.ERROR, "Could not claim the code %s for %s: %s", cleanName, player.getName(), exception.getMessage());
 
                 Messages.code_unavailable.sendMessage(player, placeholders);
+                Methods.refused(player);
 
                 return;
             }
 
             switch (outcome) {
-                case ALREADY_USED -> Messages.code_used.sendMessage(player, placeholders);
-                case LIMIT_REACHED -> Messages.code_unavailable.sendMessage(player, placeholders);
+                case ALREADY_USED -> {
+                    Messages.code_used.sendMessage(player, placeholders);
+                    Methods.refused(player);
+                }
+                case LIMIT_REACHED -> {
+                    Messages.code_unavailable.sendMessage(player, placeholders);
+                    Methods.refused(player);
+                }
                 case GRANTED -> {
                     if (!player.isOnline()) {
                         sharedCodes.release(uuid, cleanName);
