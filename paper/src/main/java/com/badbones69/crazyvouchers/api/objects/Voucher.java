@@ -29,11 +29,13 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ItemType;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.persistence.PersistentDataType;
 import com.badbones69.crazyvouchers.config.ConfigManager;
 import com.badbones69.crazyvouchers.config.types.ConfigKeys;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -589,11 +591,19 @@ public class Voucher {
         return buildItem(player, 1);
     }
 
+    /** Matière de l'objet du bon : la conversion des anciens bons ne regarde que les objets de ces matières. */
+    public @Nullable Material getMaterial() {
+        final ItemType type = this.itemBuilder.getType();
+
+        return type == null ? null : type.asMaterial();
+    }
+
     private @NotNull final SettingsManager config = ConfigManager.getConfig();
 
     private @NotNull final SettingsManager locale = ConfigManager.getMessages();
 
-    public ItemStack buildItem(@NotNull final Player player, final int amount) {
+    // Les deux constructions modifient le même ItemBuilder (quantité, {arg}) : un seul fil à la fois, les événements de conversion arrivent de plusieurs fils de région
+    public synchronized ItemStack buildItem(@NotNull final Player player, final int amount) {
         this.itemBuilder.setAmount(amount);
 
         final ItemStack item = this.itemBuilder.build().asItemStack(player);
@@ -619,7 +629,7 @@ public class Voucher {
         return itemStacks;
     }
     
-    public ItemStack buildItem(@NotNull final Player player, @NotNull final String argument, final int amount) {
+    public synchronized ItemStack buildItem(@NotNull final Player player, @NotNull final String argument, final int amount) {
         final ItemStack item = this.itemBuilder.setAmount(amount).addPlaceholder("{arg}", argument).asItemStack(player);
 
         setUniqueId(item);

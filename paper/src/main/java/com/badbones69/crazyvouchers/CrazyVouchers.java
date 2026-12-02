@@ -12,6 +12,7 @@ import com.badbones69.crazyvouchers.listeners.VoucherCraftListener;
 import com.badbones69.crazyvouchers.listeners.VoucherMiscListener;
 import com.badbones69.crazyvouchers.network.SharedCodes;
 import com.badbones69.crazyvouchers.support.MetricsWrapper;
+import com.badbones69.crazyvouchers.utils.LegacyVouchers;
 import com.ryderbelserion.fusion.core.api.enums.Level;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.paper.FusionPaper;
@@ -42,6 +43,8 @@ public class CrazyVouchers extends JavaPlugin {
     private CrazyManager crazyManager;
 
     private SharedCodes sharedCodes;
+
+    private LegacyVouchers legacyVouchers;
 
     private FusionPaper fusion;
     private PaperFileManager fileManager;
@@ -75,6 +78,10 @@ public class CrazyVouchers extends JavaPlugin {
         this.crazyManager = new CrazyManager();
         this.crazyManager.load();
 
+        // Anciens bons en main : remplacés par le bon actuel, ils s'empilent avec les nouveaux
+        this.legacyVouchers = new LegacyVouchers(this);
+        this.legacyVouchers.refresh(this.crazyManager.getVouchers());
+
         this.sharedCodes = SharedCodes.create(this);
 
         this.inventoryManager = new InventoryManager();
@@ -98,9 +105,17 @@ public class CrazyVouchers extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (this.legacyVouchers != null) {
+            this.legacyVouchers.stop();
+        }
+
         if (this.sharedCodes != null) {
             this.sharedCodes.close();
         }
+    }
+
+    public @Nullable final LegacyVouchers getLegacyVouchers() {
+        return this.legacyVouchers;
     }
 
     public @Nullable final SharedCodes getSharedCodes() {

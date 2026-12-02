@@ -20,6 +20,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
 import com.badbones69.crazyvouchers.config.ConfigManager;
 import com.badbones69.crazyvouchers.config.types.ConfigKeys;
+import com.badbones69.crazyvouchers.utils.LegacyVouchers;
 import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -87,6 +88,11 @@ public class CrazyManager {
         this.vouchers.clear();
 
         loadVouchers();
+
+        // la liste des bons a changé : les matières des anciens bons à convertir aussi
+        final LegacyVouchers legacy = this.plugin.getLegacyVouchers();
+
+        if (legacy != null) legacy.refresh(this.vouchers);
     }
 
     public void loadCodes() {
